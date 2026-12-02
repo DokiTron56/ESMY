@@ -1,0 +1,23 @@
+
+# Base de datos local
+db.sqlite3
+
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Variables y secretos
+.env
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos generados por Django
+staticfiles/
+media/

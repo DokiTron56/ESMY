@@ -1,0 +1,641 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Esmy Masajes | Masoterapia a Domicilio</title>
+
+    <meta name="description" content="Masoterapia profesional a domicilio en Santiago. Masajes de relajación, descontracturantes y tratamientos corporales. Reserva tu hora.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'core/css/styles.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVEGACIÓN -->
+    <header class="navbar">
+
+        <a href="#inicio" class="logo">
+            ESMY<span>MASAJES</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#experiencia">Experiencia</a>
+            <a href="#sobre-mi">Sobre mí</a>
+            <a href="#preguntas">Preguntas frecuentes</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+
+        <a href="https://wa.me/56988555404?text=Hola%2C%20quiero%20reservar%20una%20hora%20para%20un%20masaje.%20%C2%BFMe%20puedes%20informar%20la%20disponibilidad%3F" class="nav-button">
+            Reservar hora
+        </a>
+
+    </header>
+
+    <main>
+
+        <!-- PORTADA -->
+        <section class="hero" id="inicio">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    BIENESTAR · RELAJACIÓN · EQUILIBRIO
+                </span>
+
+                <h1>
+                    TU MOMENTO DE PAZ
+                    <em>A DOMICILIO</em>
+                </h1>
+
+                <p>
+                    Llevo la experiencia de un spa profesional hasta
+                    la comodidad de tu hogar. Tú solo preocúpate de
+                    relajarte; yo me encargo del resto.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="https://wa.me/56988555404?text=Hola%2C%20quiero%20reservar%20una%20sesion%20de%20masoterapia%20a%20domicilio.%20%C2%BFQue%20horarios%20tienes%20disponibles%3F"
+                       class="button-primary">
+                        Reservar por WhatsApp
+                    </a>
+
+                    <a href="#servicios" class="button-secondary">
+                        Descubrir servicios
+                    </a>
+
+                </div>
+
+                <div class="hero-info">
+
+                    <div>
+                        <strong>100%</strong>
+                        <span>Atención a domicilio</span>
+                    </div>
+
+                    <div>
+                        <strong>Lun - Sáb</strong>
+                        <span>09:00 a 21:00 hrs.</span>
+                    </div>
+
+                    <div>
+                        <strong>Santiago</strong>
+                        <span>Todas las comunas</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-image">
+
+                <div class="image-label">
+                    <span>✦</span>
+                    Un espacio para ti
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRESENTACIÓN -->
+        <section class="intro" id="experiencia">
+
+            <span class="eyebrow">
+                EL BIENESTAR LLEGA A TU HOGAR
+            </span>
+
+            <h2>
+                Desconecta del mundo.
+                <em>Conecta contigo.</em>
+            </h2>
+
+            <p>
+                Regálate un momento para recuperar tu energía,
+                liberar tensiones y disfrutar de una experiencia
+                de bienestar sin tener que salir de casa.
+            </p>
+
+        </section>
+
+
+        <!-- SERVICIOS -->
+        <section class="services" id="servicios">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">NUESTROS TRATAMIENTOS</span>
+
+                <h2>
+                    Encuentra tu momento <em>ideal</em>
+                </h2>
+
+                <p>
+                    Experiencias diseñadas para las necesidades de tu cuerpo.
+                </p>
+
+            </div>
+
+            <div class="services-grid">
+
+                {% for servicio in servicios %}
+
+                <article class="service-card">
+
+                    <span class="service-category">
+                        {{ servicio.categoria }}
+                    </span>
+
+                    <h3>{{ servicio.nombre }}</h3>
+
+                    <p>{{ servicio.descripcion }}</p>
+
+                    <div class="service-prices">
+
+                        {% for precio in servicio.precios %}
+
+                        <div class="price-row">
+                            <span>{{ precio.duracion }}</span>
+                            <strong>{{ precio.precio }}</strong>
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <a href="https://wa.me/56988555404?text=Hola%2C%20quiero%20consultar%20por%20el%20servicio%20de%20{{ servicio.nombre|urlencode }}.%20%C2%BFMe%20puedes%20entregar%20mas%20informacion%20y%20disponibilidad%3F"
+                       class="service-button"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Consultar disponibilidad →
+                    </a>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- EXPERIENCIA PREMIUM -->
+        <section class="premium-section">
+
+            <div class="premium-image"></div>
+
+            <div class="premium-content">
+
+                <span class="eyebrow">
+                    UNA EXPERIENCIA EXCLUSIVA
+                </span>
+
+                <h2>{{ premium.nombre }}</h2>
+
+                <p>{{ premium.descripcion }}</p>
+
+                <div class="premium-price">
+                    <strong>{{ premium.precio }}</strong>
+                    <span>{{ premium.duracion }}</span>
+                </div>
+
+                <h4>Esta experiencia incluye:</h4>
+
+                <ul>
+                    {% for item in premium.incluye %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+
+                <a href="https://wa.me/56988555404?text=Hola%2C%20quiero%20reservar%20el%20Ritual%20Spa%20en%20Casa.%20%C2%BFMe%20puedes%20informar%20la%20disponibilidad%3F"
+                   class="button-primary">
+                    Reservar experiencia
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- PACKS CORPORALES -->
+        <section class="packs-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">TRATAMIENTOS CORPORALES</span>
+
+                <h2>
+                    Planes para cuidar <em>tu bienestar</em>
+                </h2>
+
+                <p>
+                    Tratamientos continuos de 60 minutos por sesión.
+                </p>
+
+            </div>
+
+            <h3 class="pack-subtitle">
+                Masaje Reductivo & Modelador
+            </h3>
+
+            <div class="packs-grid">
+
+                {% for pack in packs %}
+
+                <article class="pack-card {% if pack.recomendado %}recommended{% endif %}">
+
+                    {% if pack.recomendado %}
+                        <span class="recommended-label">
+                            RECOMENDADO
+                        </span>
+                    {% endif %}
+
+                    <h3>{{ pack.nombre }}</h3>
+
+                    <span class="pack-sessions">
+                        {{ pack.sesiones }}
+                    </span>
+
+                    <strong class="pack-price">
+                        {{ pack.precio }}
+                    </strong>
+
+                    <span class="pack-per-session">
+                        {{ pack.por_sesion }} por sesión
+                    </span>
+
+                    <p>{{ pack.descripcion }}</p>
+
+                    <a href="https://wa.me/56988555404?text=Hola%2C%20quiero%20consultar%20por%20el%20pack%20{{ pack.nombre|urlencode }}%20de%20{{ pack.sesiones|urlencode }}.%20%C2%BFMe%20puedes%20dar%20mas%20detalles%20y%20disponibilidad%3F"
+                       class="service-button"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Consultar pack →
+                    </a>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+            <h3 class="pack-subtitle">
+                Drenaje Linfático Manual
+            </h3>
+
+            <div class="drainage-grid">
+
+                {% for pack in drenajes %}
+
+                <article class="drainage-card">
+
+                    <h4>{{ pack.sesiones }}</h4>
+
+                    <strong>{{ pack.precio }}</strong>
+
+                    <span>
+                        {{ pack.por_sesion }} por sesión
+                    </span>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+            <a href="https://wa.me/56988555404?text=Hola%2C%20quiero%20consultar%20por%20los%20packs%20de%20Drenaje%20Linf%C3%A1tico%20Manual.%20%C2%BFMe%20puedes%20entregar%20m%C3%A1s%20informaci%C3%B3n%20y%20disponibilidad%3F"
+               class="service-button"
+               target="_blank"
+               rel="noopener noreferrer">
+                Consultar por WhatsApp →
+            </a>
+
+        </section>
+
+
+        <!-- COMPLEMENTOS -->
+        <section class="extras-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">
+                    PERSONALIZA TU EXPERIENCIA
+                </span>
+
+                <h2>
+                    Pequeños detalles, <em>gran bienestar</em>
+                </h2>
+
+                <p>
+                    Complementa tu sesión con experiencias adicionales.
+                </p>
+
+            </div>
+
+            <div class="extras-grid">
+
+                {% for extra in complementos %}
+
+                <article class="extra-card">
+
+                    <span class="extra-duration">
+                        {{ extra.duracion }}
+                    </span>
+
+                    <h3>{{ extra.nombre }}</h3>
+
+                    <p>{{ extra.descripcion }}</p>
+
+                    <strong>{{ extra.precio }}</strong>
+
+                    <a href="https://wa.me/56988555404?text=Hola%2C%20quiero%20consultar%20por%20el%20complemento%20{{ extra.nombre|urlencode }}.%20%C2%BFComo%20puedo%20agregarlo%20a%20mi%20sesion%3F"
+                       class="service-button"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Consultar adicional →
+                    </a>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- SERVICIOS PRÓXIMAMENTE -->
+        <section class="coming-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">
+                    NUEVAS EXPERIENCIAS
+                </span>
+
+                <h2>
+                    Seguimos creciendo <em>para ti</em>
+                </h2>
+
+                <p>
+                    Próximamente incorporaremos nuevos tratamientos.
+                </p>
+
+            </div>
+
+            <div class="coming-grid">
+
+                {% for item in proximamente %}
+
+                <article class="coming-card">
+
+                    <span class="coming-label">
+                        PRÓXIMAMENTE
+                    </span>
+
+                    <h3>{{ item.nombre }}</h3>
+
+                    <p>{{ item.descripcion }}</p>
+
+                    <span class="coming-price">
+                        {{ item.estado }}
+                    </span>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- PREGUNTAS FRECUENTES Y POLÍTICAS -->
+        <section class="faq-section" id="preguntas">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">
+                    INFORMACIÓN IMPORTANTE
+                </span>
+
+                <h2>
+                    Todo lo que necesitas <em>saber</em>
+                </h2>
+
+                <p>
+                    Queremos que disfrutes tu experiencia con tranquilidad.
+                </p>
+
+            </div>
+
+            <div class="faq-container">
+
+                <details class="faq-item">
+
+                    <summary>
+                        ¿Cómo puedo reservar una sesión?
+                    </summary>
+
+                    <p>
+                        Puedes reservar directamente por WhatsApp.
+                        Para confirmar y bloquear tu horario se solicita
+                        un abono del 50% del valor del servicio.
+                        El 50% restante se paga al finalizar la sesión.
+                    </p>
+
+                </details>
+
+
+                <details class="faq-item">
+
+                    <summary>
+                        ¿Cómo funcionan los pagos de los packs?
+                    </summary>
+
+                    <p>
+                        Los packs pueden pagarse en un solo pago o en
+                        dos cuotas sin interés: 50% al reservar y el
+                        50% restante al comenzar la segunda mitad del plan.
+                    </p>
+
+                </details>
+
+
+                <details class="faq-item">
+
+                    <summary>
+                        ¿Cuánto tiempo tengo para utilizar mi pack?
+                    </summary>
+
+                    <p>
+                        Los packs de 6 y 8 sesiones tienen una vigencia
+                        de 45 días. Los packs de 10 y 12 sesiones tienen
+                        una vigencia de 60 días.
+                    </p>
+
+                </details>
+
+
+                <details class="faq-item">
+
+                    <summary>
+                        ¿Puedo cambiar la fecha de mi sesión?
+                    </summary>
+
+                    <p>
+                        ¡Por supuesto! Puedes reprogramar sin costo,
+                        avisando con al menos 12 horas de anticipación.
+                    </p>
+
+                </details>
+
+
+                <details class="faq-item">
+
+                    <summary>
+                        ¿Qué necesito preparar para recibir el masaje?
+                    </summary>
+
+                    <p>
+                        Solo necesitas disponer de un espacio aproximado
+                        de 2 x 2 metros. Dina lleva una camilla profesional,
+                        sábanas limpias, insumos desechables, cremas y aceites.
+                        Todo el material se sanitiza para cada atención.
+                    </p>
+
+                </details>
+
+
+                <details class="faq-item">
+
+                    <summary>
+                        ¿En qué casos no se recomienda recibir un masaje?
+                    </summary>
+
+                    <p>
+                        Por seguridad, no se realizan sesiones en caso de
+                        fiebre, infecciones activas, heridas abiertas,
+                        trombosis o lesiones recientes sin alta médica.
+                        Durante el embarazo se requiere autorización del
+                        médico tratante.
+                    </p>
+
+                    <p>
+                        Si tienes alguna condición de salud o dudas sobre
+                        si puedes recibir un tratamiento, consulta previamente
+                        con un profesional de salud.
+                    </p>
+
+                </details>
+
+            </div>
+
+        </section>
+
+
+        <!-- SOBRE MÍ -->
+        <section class="about" id="sobre-mi">
+
+            <div class="about-content">
+
+                <span class="eyebrow">
+                    CONOCE A TU MASOTERAPEUTA
+                </span>
+
+                <h2>
+                    Hola, soy Dina.
+                    <em>Es un placer cuidarte.</em>
+                </h2>
+
+                <p>
+                    Soy masoterapeuta profesional y fundadora de
+                    Esmy Masajes. Mi propósito es acercar el bienestar
+                    físico y mental a tu rutina diaria.
+                </p>
+
+                <p>
+                    Trabajo con dedicación, higiene y puntualidad,
+                    adaptando cada sesión a lo que tu cuerpo necesita.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACTO -->
+        <section class="contact" id="contacto">
+
+            <span class="eyebrow">
+                TU MOMENTO TE ESTÁ ESPERANDO
+            </span>
+
+            <h2>
+                ¿Lista/o para desconectar
+                <em>sin salir de casa?</em>
+            </h2>
+
+            <p>
+                Escríbeme y coordinemos tu próxima sesión.
+            </p>
+
+            <a href="https://wa.me/56988555404?text=Hola%2C%20Dina.%20Quiero%20consultar%20por%20tus%20servicios%20de%20masoterapia%20a%20domicilio.%20%C2%BFMe%20puedes%20ayudar%20a%20elegir%20una%20sesion%20y%20coordinar%20una%20hora%3F"
+               class="button-primary"
+               target="_blank"
+               rel="noopener noreferrer">
+                Reservar por WhatsApp
+            </a>
+
+            <a href="https://www.instagram.com/esmy.masajes/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="instagram-link">
+                Instagram @esmy.masajes
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+
+        <a href="#inicio" class="logo">
+            ESMY<span>MASAJES</span>
+        </a>
+
+        <p>
+            Masoterapia profesional a domicilio en Santiago.
+        </p>
+
+        <small>
+            © 2026 Esmy Masajes. Todos los derechos reservados.
+        </small>
+
+    </footer>
+
+
+    <!-- WHATSAPP FLOTANTE -->
+    <a href="https://wa.me/56988555404?text=Hola%2C%20quiero%20obtener%20informacion%20sobre%20los%20servicios%20de%20Esmy%20Masajes."
+       class="whatsapp-float"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Contactar por WhatsApp">
+        WhatsApp
+    </a>
+
+</body>
+</html>
